@@ -22,6 +22,8 @@ work. The one public page is unsubscribe.
 
 - [docs/plan.md](docs/plan.md): phases, screens and acceptance criteria
 - [docs/architecture.md](docs/architecture.md): layers and UI conventions
+- [docs/design-patterns.md](docs/design-patterns.md): which pattern to use
+- [docs/design-system.md](docs/design-system.md): tokens, components, states
 
 ## Layers
 
@@ -89,3 +91,4 @@ links to other repositories' issues or PRs.
 | 2026-12-25 | One installation serves several brands of one business, with a brand switcher. |
 | 2026-12-25 | Contacts are imported in the first version; store sync comes later. |
 | 2026-12-25 | Opt-out is per channel: unsubscribing from email does not block SMS. |
+| 2026-12-25 | Neutral design system with light and dark themes; a per-brand accent marks identity only. |
