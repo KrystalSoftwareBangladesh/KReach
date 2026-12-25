@@ -1,4 +1,4 @@
-import { mountSuspended } from '@nuxt/test-utils/runtime';
+import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime';
 import { flushPromises } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -9,6 +9,8 @@ const failure = (status: number, data: object = {}) => Object.assign(new Error()
 
 const api = vi.hoisted(() => vi.fn());
 vi.mock('~/utils/http', () => ({ http: api }));
+const navigate = vi.hoisted(() => vi.fn());
+mockNuxtImport('navigateTo', () => navigate);
 
 let token = 0;
 
@@ -26,6 +28,7 @@ const calls = (path: string) => api.mock.calls.filter(([called]) => called === p
 beforeEach(() => {
   token = 0;
   api.mockReset();
+  navigate.mockReset();
   useAuthStore().clear();
 });
 
@@ -85,6 +88,27 @@ describe('api client', () => {
     const results = await Promise.all([request('things/'), request('things/')]);
     expect(results).toEqual(['Bearer token-2', 'Bearer token-2']);
     expect(calls('auth/refresh/')).toBe(2);
+  });
+
+  it('goes to sign-in, keeping the page, when the session has ended', async () => {
+    serve();
+    await useAuthStore().refresh();
+    serve({
+      'things/': () => { throw failure(401); },
+      'auth/refresh/': () => { throw failure(401); },
+    });
+    await expect(useApiClient().request('things/')).rejects.toMatchObject({ status: 401 });
+    expect(navigate).toHaveBeenCalledWith({
+      path: '/login', query: { redirect: useRouter().currentRoute.value.fullPath },
+    });
+  });
+
+  it('gives up on session calls that hang', async () => {
+    serve();
+    await useAuthStore().refresh();
+    for (const [, options] of api.mock.calls) {
+      expect(options).toMatchObject({ timeout: 15_000, retry: 0 });
+    }
   });
 
   it('passes other errors on with their field messages', async () => {

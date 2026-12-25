@@ -32,7 +32,10 @@ export const useApiClient = () => {
 
     // Another request may already have renewed the token.
     if (auth.access === used && !(await auth.refresh())) {
-      await navigateTo('/login');
+      await navigateTo({
+        path: '/login',
+        query: { redirect: useRouter().currentRoute.value.fullPath },
+      });
       throw new ApiError('Your session has ended. Please sign in again.', 401);
     }
     try {
