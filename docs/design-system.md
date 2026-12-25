@@ -119,7 +119,7 @@ One mapping, shared by every screen. Always show the word.
 
 ## Icons and motion
 
-`lucide-vue-next`, `h-4 w-4` in controls. Transitions up to 200 ms; respect
+`@lucide/vue`, `h-4 w-4` in controls. Transitions up to 200 ms; respect
 `prefers-reduced-motion`.
 
 ## Accessibility

@@ -13,7 +13,7 @@ Brands differ by data and settings, never by code.
 ## Stack (planned)
 
 Nuxt 4 (Vue 3) · TypeScript strict · Tailwind CSS · Pinia · VueUse ·
-`lucide-vue-next` · Vitest · pnpm only · Node 24 (`.nvmrc`).
+`@lucide/vue` · Vitest · pnpm only · Node 24 (`.nvmrc`).
 
 This is a signed-in admin tool: client-side rendering (`ssr: false`), no SEO
 work. The one public page is unsubscribe.
@@ -75,7 +75,7 @@ links to other repositories' issues or PRs.
 - Report unrelated breakage; do not fix it unasked.
 - Build what was asked, without extra features.
 
-## Definition of done (commands available from phase 1)
+## Definition of done
 
 - [ ] `pnpm lint` (type check), `pnpm test` and `pnpm build` pass
 - [ ] The changed flow is checked in the browser, including loading, empty,
