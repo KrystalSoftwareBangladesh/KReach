@@ -1,19 +1,23 @@
 # Frontend architecture
 
-Planned design. Update it in the same PR as any change.
+Planned design; the app shell exists, the rest arrives with its phase. Update it
+in the same PR as any change.
 
 ## Layout
 
 ```text
-pages/
-components/ui/          # table, pagination, modal, inputs, badge, toast
-components/campaign/    # shared by both channels
-components/contact/
-components/template/
-composables/            # useApiClient, use*Service, usePermissions, useBrand
-stores/                 # auth, brand
-types/
-utils/
+app/
+  assets/css/             # colour tokens
+  layouts/  pages/
+  components/ui/          # button, table, pagination, modal, inputs, toast
+  components/app/         # navigation and shell parts
+  components/campaign/    # shared by both channels
+  components/contact/
+  components/template/
+  composables/            # useApiClient, use*Service, usePermissions, useBrand
+  stores/                 # auth, brand
+  types/  utils/
+tests/
 ```
 
 ## Channel configuration

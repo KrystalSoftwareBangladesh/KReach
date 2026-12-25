@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Values are documented, with contrast ratios, in docs/design-system.md */
+:root {
+  color-scheme: light;
+  --background: 216 60% 98%;
+  --foreground: 220 43% 11%;
+  --card: 0 0% 100%;
+  --primary: 213 83% 45%;
+  --primary-foreground: 0 0% 100%;
+  --primary-hover: 213 79% 38%;
+  --primary-soft: 214 100% 96%;
+  --secondary: 215 35% 94%;
+  --secondary-foreground: 216 33% 21%;
+  --muted: 213 32% 95%;
+  --muted-foreground: 221 13% 42%;
+  --destructive: 0 72% 47%;
+  --destructive-foreground: 0 0% 100%;
+  --success: 142 76% 27%;
+  --success-foreground: 0 0% 100%;
+  --warning: 32 92% 33%;
+  --warning-foreground: 0 0% 100%;
+  --info: 199 89% 32%;
+  --info-foreground: 0 0% 100%;
+  --border: 214 32% 91%;
+  --input: 215 16% 52%;
+  --input-background: 0 0% 100%;
+  --ring: 213 83% 45%;
+  --brand-accent: var(--primary);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: 222 47% 11%;
+  --foreground: 210 40% 96%;
+  --card: 217 33% 17%;
+  --primary: 199 89% 60%;
+  --primary-foreground: 222 47% 11%;
+  --primary-hover: 199 89% 50%;
+  --primary-soft: 199 89% 15%;
+  --secondary: 217 33% 22%;
+  --secondary-foreground: 210 40% 96%;
+  --muted: 217 33% 15%;
+  --muted-foreground: 215 20% 70%;
+  --destructive: 0 91% 71%;
+  --destructive-foreground: 222 47% 11%;
+  --success: 142 69% 58%;
+  --success-foreground: 222 47% 11%;
+  --warning: 43 96% 56%;
+  --warning-foreground: 222 47% 11%;
+  --info: 199 89% 60%;
+  --info-foreground: 222 47% 11%;
+  --border: 217 25% 24%;
+  --input: 215 20% 55%;
+  --input-background: 217 33% 15%;
+  --ring: 199 89% 60%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-sm text-foreground antialiased;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
