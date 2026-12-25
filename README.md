@@ -19,7 +19,9 @@ pnpm dev
 The app runs on `http://localhost:3000`. For another port:
 `pnpm dev --port 3100`. Use `localhost` for both the app and the API.
 
-Sign-in is not built yet.
+Sign in with an account created in the API (`python manage.py
+createsuperuser`). The API must list this app's address in `FRONTEND_ORIGINS`,
+for example `http://localhost:3100` when using that port.
 
 ## Checks
 

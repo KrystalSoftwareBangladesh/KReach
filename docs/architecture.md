@@ -1,7 +1,7 @@
 # Frontend architecture
 
-Planned design; the app shell exists, the rest arrives with its phase. Update it
-in the same PR as any change.
+Planned design; the app shell and sign-in exist, the rest arrives with its phase.
+Update it in the same PR as any change.
 
 ## Layout
 
@@ -26,6 +26,14 @@ One object per channel describes what differs: fields (subject, sender type),
 editor (plain text or HTML), counters (SMS parts), address label and
 validation. Shared pages and components read it. Add a branch to the
 configuration, not a copy of a screen.
+
+## Session
+
+The access token lives in the auth store (memory). A reload gets a new one from
+the refresh cookie before the first protected page shows. A refresh token works
+once, so all refreshes, sign-in and sign-out run under one browser lock. Only a
+401 or 403 from refresh ends the session; an outage does not. Signing in or out
+reloads other tabs. Pages are protected unless they set `public: true`.
 
 ## API access
 
