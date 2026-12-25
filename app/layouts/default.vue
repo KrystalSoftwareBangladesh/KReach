@@ -51,16 +51,19 @@ watch(() => route.fullPath, () => drawer.value?.close());
         >
           <PanelLeft class="h-4 w-4" aria-hidden="true" />
         </UiButton>
-        <UiButton
-          variant="ghost"
-          size="icon"
-          :aria-label="isDark ? 'Use light theme' : 'Use dark theme'"
-          :title="isDark ? 'Use light theme' : 'Use dark theme'"
-          @click="toggle"
-        >
-          <Sun v-if="isDark" class="h-4 w-4" aria-hidden="true" />
-          <Moon v-else class="h-4 w-4" aria-hidden="true" />
-        </UiButton>
+        <div class="ml-auto flex min-w-0 items-center gap-2">
+          <UiButton
+            variant="ghost"
+            size="icon"
+            :aria-label="isDark ? 'Use light theme' : 'Use dark theme'"
+            :title="isDark ? 'Use light theme' : 'Use dark theme'"
+            @click="toggle"
+          >
+            <Sun v-if="isDark" class="h-4 w-4" aria-hidden="true" />
+            <Moon v-else class="h-4 w-4" aria-hidden="true" />
+          </UiButton>
+          <AppUserMenu />
+        </div>
       </header>
       <main class="flex-1 p-4 lg:p-6">
         <slot />
