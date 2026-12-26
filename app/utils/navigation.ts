@@ -1,5 +1,5 @@
 import type { Component } from 'vue';
-import { Ban, Building2, Contact, LayoutDashboard, List, Send, Users } from '@lucide/vue';
+import { Ban, Building2, Contact, LayoutDashboard, List, Mail, MessageSquare, Send, Users } from '@lucide/vue';
 
 import type { Permission } from '~/composables/usePermissions';
 
@@ -16,6 +16,8 @@ export const navigation: NavigationItem[] = [
   { label: 'Contacts', to: '/contacts', icon: Contact, needs: 'contacts.view' },
   { label: 'Lists', to: '/contacts/lists', icon: List, needs: 'contacts.view' },
   { label: 'Do not message', to: '/do-not-message', icon: Ban, needs: 'contacts.view' },
+  { label: 'SMS templates', to: '/sms/templates', icon: MessageSquare, needs: 'contacts.view' },
+  { label: 'Email templates', to: '/email/templates', icon: Mail, needs: 'contacts.view' },
   { label: 'Sender accounts', to: '/settings/sender-accounts', icon: Send, needs: 'senders.view' },
   { label: 'Members', to: '/settings/members', icon: Users, needs: 'members.manage' },
   { label: 'Brands', to: '/admin/brands', icon: Building2, needs: 'brands.manage' },
