@@ -40,6 +40,8 @@ beforeEach(async () => {
 describe('message log', () => {
   it('shows the reason and the brand local time', async () => {
     const wrapper = await mount('viewer');
+    // The status badge renders, not an unknown element.
+    expect(wrapper.find('tbody').text()).toContain('Skipped');
     expect(wrapper.text()).toContain('Do not message');
     expect(wrapper.text()).toContain('27 Dec 2026, 00:30');
     expect(wrapper.text()).not.toContain('Send a test');
