@@ -2,7 +2,7 @@
 import type { Brand, Channel } from '~/types/brand';
 import type { Content } from '~/types/messaging';
 
-const props = defineProps<{ brand: Brand; channel: Channel }>();
+const props = defineProps<{ brand: Brand; channel: Channel; initial?: Content }>();
 const emit = defineEmits<{ close: []; sent: [] }>();
 
 const service = useMessageService(props.brand.id, props.channel);
@@ -11,7 +11,7 @@ const { options, failed } = useSenders(props.brand.id, props.channel);
 const sender = ref('');
 const to = ref('');
 const masked = ref(true);
-const content = ref<Content>({ subject: '', body: '' });
+const content = ref<Content>({ ...(props.initial ?? { subject: '', body: '' }) });
 const errors = ref<Record<string, string>>({});
 const message = ref('');
 const busy = ref(false);
@@ -35,7 +35,7 @@ async function submit() {
 </script>
 
 <template>
-  <UiDialog title="Send a test" :dirty="!!(to || content.body)" @close="emit('close')">
+  <UiDialog title="Send a test" :dirty="!!to || content.body !== (initial?.body ?? '')" @close="emit('close')">
     <form class="flex flex-col gap-3" novalidate @submit.prevent="submit">
       <p v-if="failed" role="alert" class="text-destructive">Senders could not be loaded.</p>
       <p v-else-if="!options.length" class="text-muted-foreground">Add a sender account first.</p>
