@@ -92,3 +92,4 @@ links to other repositories' issues or PRs.
 | 2026-12-25 | Contacts are imported in the first version; store sync comes later. |
 | 2026-12-25 | Opt-out is per channel: unsubscribing from email does not block SMS. |
 | 2026-12-25 | Neutral design system with light and dark themes; a per-brand accent marks identity only. |
+| 2026-12-26 | The current brand is remembered per tab, not put in the URL. Switching clears the query string. |
