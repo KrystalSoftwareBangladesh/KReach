@@ -1,7 +1,7 @@
 # Frontend architecture
 
-Planned design; the app shell, sign-in and brand screens exist, the rest arrives
-with its phase.
+Planned design; the app shell, sign-in, brand and contact screens exist, the
+rest arrives with its phase.
 Update it in the same PR as any change.
 
 ## Layout
@@ -58,6 +58,11 @@ another brand. `usePermissions` answers what to show.
 - Search, filters, page and open dialog live in the URL, so back and reload
   work.
 - Pickers load more on scroll or search; never assume one page holds all rows.
+
+## Uploads
+
+A chosen file is copied into memory, so the preview and the import send the
+same bytes. Any change to the input or options discards the preview.
 
 ## Live data
 
