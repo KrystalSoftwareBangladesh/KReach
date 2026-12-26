@@ -5,6 +5,11 @@ const { isDark, toggle } = useTheme();
 const collapsed = ref(false);
 const drawer = ref<HTMLDialogElement>();
 
+const brands = useBrandStore();
+const accent = computed(() =>
+  brands.current?.accent_color ? { borderTopColor: brands.current.accent_color } : undefined,
+);
+
 const route = useRoute();
 watch(() => route.fullPath, () => drawer.value?.close());
 </script>
@@ -14,6 +19,7 @@ watch(() => route.fullPath, () => drawer.value?.close());
     <aside
       class="sticky top-0 hidden h-screen shrink-0 flex-col border-r border-t-4 border-t-brand-accent bg-card lg:flex"
       :class="collapsed ? 'w-20' : 'w-64'"
+      :style="accent"
     >
       <div class="flex h-16 items-center justify-center border-b px-4">
         <span class="text-base font-semibold">{{ collapsed ? 'K' : 'KReach' }}</span>
@@ -51,6 +57,7 @@ watch(() => route.fullPath, () => drawer.value?.close());
         >
           <PanelLeft class="h-4 w-4" aria-hidden="true" />
         </UiButton>
+        <BrandSwitcher class="ml-2" />
         <div class="ml-auto flex min-w-0 items-center gap-2">
           <UiButton
             variant="ghost"

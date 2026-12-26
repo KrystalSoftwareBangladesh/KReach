@@ -2,12 +2,15 @@
 import { navigation } from '~/utils/navigation';
 
 defineProps<{ collapsed?: boolean }>();
+
+const { can } = usePermissions();
+const items = computed(() => navigation.filter((item) => !item.needs || can(item.needs)));
 </script>
 
 <template>
   <nav aria-label="Main" class="flex flex-col gap-1 p-2">
     <NuxtLink
-      v-for="item in navigation"
+      v-for="item in items"
       :key="item.to"
       :to="item.to"
       :title="collapsed ? item.label : undefined"
