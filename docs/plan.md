@@ -23,7 +23,7 @@ it needs, and the pull requests it depends on, are merged.
 /login
 /unsubscribe                      public
 /dashboard
-/contacts  /contacts/lists  /do-not-message
+/contacts  /contacts/lists  /contacts/import  /do-not-message
 /sms/campaigns  /sms/templates  /sms/messages
 /email/campaigns  /email/templates  /email/messages
 /settings/sender-accounts  /settings/members

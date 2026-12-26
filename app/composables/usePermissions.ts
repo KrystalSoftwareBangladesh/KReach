@@ -1,4 +1,18 @@
-export type Permission = 'brands.manage' | 'members.manage' | 'senders.view' | 'senders.manage';
+import type { Role } from '~/types/brand';
+
+const RANK: Record<Role, number> = { viewer: 1, editor: 2, sender: 3, admin: 4 };
+
+/** The lowest role for each thing inside a brand. */
+const NEEDS = {
+  'senders.view': 'viewer',
+  'senders.manage': 'admin',
+  'members.manage': 'admin',
+  'contacts.view': 'viewer',
+  'contacts.manage': 'editor',
+  'suppressions.remove': 'admin',
+} as const satisfies Record<string, Role>;
+
+export type Permission = 'brands.manage' | keyof typeof NEEDS;
 
 /** What to show. The API decides what is allowed. */
 export const usePermissions = () => {
@@ -8,8 +22,7 @@ export const usePermissions = () => {
   function can(permission: Permission): boolean {
     if (permission === 'brands.manage') return !!auth.user?.is_superuser;
     const role = brands.current?.role;
-    if (!role) return false;
-    return permission === 'senders.view' || role === 'admin';
+    return !!role && RANK[role] >= RANK[NEEDS[permission]];
   }
 
   return { can };

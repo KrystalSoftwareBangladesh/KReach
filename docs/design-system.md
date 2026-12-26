@@ -90,6 +90,7 @@ Nothing below `text-xs`. Numbers in tables use `tabular-nums`.
 | Filter bar | Search first, then filters; wraps on small screens |
 | Dialog | Title, scrollable body, footer with Cancel then confirm. Traps focus, closes on Escape; asks before discarding changes |
 | Confirm | Required for send, schedule, cancel campaign and delete; states the recipient count when known |
+| Contact status | Words, never colour alone: "Can message" (`success`), "No permission" (`warning`), "Do not message" (`destructive`), "No address" (`muted`) |
 | Toast | Result of an action only. Anything the user must act on stays on the page |
 
 ## Status badges

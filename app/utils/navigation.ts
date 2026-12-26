@@ -1,5 +1,5 @@
 import type { Component } from 'vue';
-import { Building2, LayoutDashboard, Send, Users } from '@lucide/vue';
+import { Ban, Building2, Contact, LayoutDashboard, List, Send, Users } from '@lucide/vue';
 
 import type { Permission } from '~/composables/usePermissions';
 
@@ -13,6 +13,9 @@ export interface NavigationItem {
 /** Add an entry only when its page exists. */
 export const navigation: NavigationItem[] = [
   { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
+  { label: 'Contacts', to: '/contacts', icon: Contact, needs: 'contacts.view' },
+  { label: 'Lists', to: '/contacts/lists', icon: List, needs: 'contacts.view' },
+  { label: 'Do not message', to: '/do-not-message', icon: Ban, needs: 'contacts.view' },
   { label: 'Sender accounts', to: '/settings/sender-accounts', icon: Send, needs: 'senders.view' },
   { label: 'Members', to: '/settings/members', icon: Users, needs: 'members.manage' },
   { label: 'Brands', to: '/admin/brands', icon: Building2, needs: 'brands.manage' },
