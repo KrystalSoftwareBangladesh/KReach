@@ -30,5 +30,5 @@ it needs, and the pull requests it depends on, are merged.
 /admin/brands                     superuser
 ```
 
-The current brand is kept in the URL query or a stored preference; decide in
-phase 2.
+The current brand is a stored preference: per tab, with the last choice as the
+default for new tabs.

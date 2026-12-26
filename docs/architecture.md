@@ -1,6 +1,7 @@
 # Frontend architecture
 
-Planned design; the app shell and sign-in exist, the rest arrives with its phase.
+Planned design; the app shell, sign-in and brand screens exist, the rest arrives
+with its phase.
 Update it in the same PR as any change.
 
 ## Layout
@@ -34,6 +35,14 @@ the refresh cookie before the first protected page shows. A refresh token works
 once, so all refreshes, sign-in and sign-out run under one browser lock. Only a
 401 or 403 from refresh ends the session; an outage does not. Signing in or out
 reloads other tabs. Pages are protected unless they set `public: true`.
+
+## Current brand
+
+`stores/brand.ts` holds the brands of the signed-in account and empties when the
+account changes. Wrap a brand-owned page in `BrandGate`: it handles loading,
+failure, no brand and no permission, and rebuilds its content on a switch.
+Brand services take the brand id when created, so a late save cannot reach
+another brand. `usePermissions` answers what to show.
 
 ## API access
 
