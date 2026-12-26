@@ -1,7 +1,13 @@
 import type { Page } from '~/types/brand';
 
-/** A paginated list whose page number lives in the URL. */
-export function useList<T>(fetcher: (page: number, signal: AbortSignal) => Promise<Page<T>>) {
+/**
+ * A paginated list whose page number and filters live in the URL. `filters`
+ * names the query keys the fetcher depends on.
+ */
+export function useList<T>(
+  fetcher: (page: number, signal: AbortSignal, query: Record<string, string>) => Promise<Page<T>>,
+  filters: string[] = [],
+) {
   const route = useRoute();
   const router = useRouter();
   const path = route.path;
@@ -14,6 +20,21 @@ export function useList<T>(fetcher: (page: number, signal: AbortSignal) => Promi
   const error = ref('');
   let controller: AbortController | null = null;
 
+  const query = computed(() =>
+    Object.fromEntries(
+      filters.flatMap((key) => {
+        const value = route.query[key];
+        return typeof value === 'string' && value ? [[key, value]] : [];
+      }),
+    ),
+  );
+
+  /** A changed filter starts again from the first page. */
+  function setFilter(key: string, value: string) {
+    if (route.path !== path) return;
+    return router.replace({ query: { ...route.query, [key]: value || undefined, page: undefined } });
+  }
+
   const setPage = (next: number) =>
     router.replace({ query: { ...route.query, page: next > 1 ? String(next) : undefined } });
 
@@ -21,7 +42,7 @@ export function useList<T>(fetcher: (page: number, signal: AbortSignal) => Promi
     controller?.abort();
     const mine = (controller = new AbortController());
     try {
-      const result = await fetcher(page.value, mine.signal);
+      const result = await fetcher(page.value, mine.signal, query.value);
       if (mine.signal.aborted) return;
       items.value = result.results;
       count.value = result.count;
@@ -36,11 +57,14 @@ export function useList<T>(fetcher: (page: number, signal: AbortSignal) => Promi
     }
   }
 
-  watch(page, () => {
-    if (route.path === path) void load();
-  });
+  watch(
+    () => JSON.stringify([page.value, query.value]),
+    () => {
+      if (route.path === path) void load();
+    },
+  );
   onScopeDispose(() => controller?.abort());
   void load();
 
-  return { items, count, totalPages, page, status, error, load, setPage };
+  return { items, count, totalPages, page, status, error, query, load, setPage, setFilter };
 }

@@ -22,9 +22,16 @@ export function toApiError(error: unknown): ApiError {
   };
   if (!status) return new ApiError(UNREACHABLE, 0);
 
-  const fields = Object.entries(data?.errors ?? {}).map(([name, value]) => [
-    name,
-    String(Array.isArray(value) ? value[0] : value),
-  ]);
-  return new ApiError(data?.message || UNEXPECTED, status, Object.fromEntries(fields));
+  const fields: Record<string, string> = {};
+  flatten(data?.errors ?? {}, '', fields);
+  return new ApiError(data?.message || UNEXPECTED, status, fields);
+}
+
+/** Nested errors become `consent.source`; a list keeps its first message. */
+function flatten(errors: object, prefix: string, into: Record<string, string>) {
+  for (const [name, value] of Object.entries(errors)) {
+    const first = Array.isArray(value) ? value[0] : value;
+    if (first && typeof first === 'object') flatten(first, `${prefix}${name}.`, into);
+    else into[`${prefix}${name}`] = String(first);
+  }
 }
