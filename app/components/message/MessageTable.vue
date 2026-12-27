@@ -4,7 +4,7 @@ import { useDebounceFn } from '@vueuse/core';
 import type { Brand, Channel } from '~/types/brand';
 
 /** The log, or one campaign's recipients. */
-const props = defineProps<{ brand: Brand; channel: Channel; campaignId?: number }>();
+const props = defineProps<{ brand: Brand; channel: Channel; campaignId?: number; live?: boolean }>();
 
 const service = useMessageService(props.brand.id, props.channel);
 const { can } = usePermissions();
@@ -27,7 +27,8 @@ watch(search, apply);
 onScopeDispose(() => (left = true));
 
 // Keep looking while something on screen can still change.
-usePoll(list.load, () => list.items.some((item) => ['queued', 'sending'].includes(item.status)));
+usePoll(list.load, () =>
+  !!props.live || list.items.some((item) => ['queued', 'sending'].includes(item.status)));
 
 async function sent() {
   testing.value = false;
