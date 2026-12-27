@@ -1,7 +1,6 @@
 # Frontend architecture
 
-Planned design; the app shell, sign-in, brand and contact screens exist, the
-rest arrives with its phase.
+Screens up to the dashboard exist; store sync and deployment are not built.
 Update it in the same PR as any change.
 
 ## Layout
@@ -68,6 +67,13 @@ same bytes. Any change to the input or options discards the preview.
 
 Poll while a campaign is `SCHEDULED` or `SENDING`, and stop when it is final or
 the page is hidden.
+
+## Sending screens
+
+SMS and email share one set of pages under `/{channel}/`. Email HTML is only
+ever shown in an `iframe` with an empty `sandbox`. `usePoll` refreshes while
+something can still change and pauses on a hidden page. The unsubscribe page
+is public and does not use the signed-in API client.
 
 ## States
 

@@ -17,15 +17,15 @@ it needs, and the pull requests it depends on, are merged.
 | 9 | Production build and deployment guide | Deployed |
 | 10 | API keys and sync status | Designed with the sync API |
 
-## Routes (planned)
+## Routes
 
 ```text
 /login
-/unsubscribe                      public
+/unsubscribe/{token}              public
 /dashboard
 /contacts  /contacts/lists  /contacts/import  /do-not-message
-/sms/campaigns  /sms/templates  /sms/messages
-/email/campaigns  /email/templates  /email/messages
+/sms/campaigns  /sms/campaigns/{id}  /sms/templates  /sms/messages
+/email/campaigns  /email/campaigns/{id}  /email/templates  /email/messages
 /settings/sender-accounts  /settings/members
 /admin/brands                     superuser
 ```
