@@ -11,6 +11,7 @@ const NEEDS = {
   'contacts.manage': 'editor',
   'suppressions.remove': 'admin',
   'content.manage': 'editor',
+  send: 'sender',
 } as const satisfies Record<string, Role>;
 
 export type Permission = 'brands.manage' | keyof typeof NEEDS;
